@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>¡Pago Exitoso! - Estancias Malegrande</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f9f4; padding: 50px; }
+        .card { background: white; padding: 40px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.08); max-width: 500px; width: 100%; }
+        h1 { color: #27ae60; }
+        .status-box { margin-top: 25px; padding: 15px; border-radius: 6px; background: #ebf5fb; color: #2980b9; font-weight: bold; }
+        .success-box { background: #d4efdf; color: #1e8449; }
+        .error-box { background: #f9ebeb; color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🎉 ¡Pago Procesado!</h1>
+        <p>Tu pago ha sido verificado. Estamos asentando los días en nuestro sistema...</p>
+        <div id="status" class="status-box">Guardando en SQL Server...</div>
+    </div>
+
+    <script>
+        window.onload = async () => {
+            const params = new URLSearchParams(window.location.search);
+            const statusDiv = document.getElementById("status");
+            
+            const datosACorrer = {
+                alojamiento: params.get('alojamiento'),
+                cliente: params.get('cliente'),
+                telefono: params.get('telefono'),
+                fecha_entrada: params.get('entrada'),
+                fecha_salida: params.get('salida')
+            };
+
+            try {
+                const respuesta = await fetch('http://127.0.0.1:3000/api/confirmar-reserva-pagada', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosACorrer)
+                });
+
+                if (respuesta.ok) {
+                    statusDiv.innerText = "¡Listo! Tu estancia quedó asegurada en la base de datos. Ya puedes cerrar esta ventana.";
+                    statusDiv.className = "status-box success-box";
+                } else {
+                    statusDiv.innerText = "Error al guardar el registro.";
+                    statusDiv.className = "status-box error-box";
+                }
+            } catch (err) {
+                statusDiv.innerText = "Error de red. Revisa que tu backend esté encendido.";
+                statusDiv.className = "status-box error-box";
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estancias Malegrande - Chalma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bg-white text-black font-sans">
+    <header class="text-center py-10 px-4 border-b"><h1 class="text-4xl font-bold">ESTANCIAS MALEGRANDE</h1></header>
+    <main class="max-w-4xl mx-auto px-4 pb-12">
+        <section id="seccion-habitaciones">
+            <h2 class="text-2xl font-bold mb-8 mt-6">Selecciona tu hospedaje</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <button onclick="seleccionarOpcion('casa_completa', 'Casa Completa')" class="p-5 border rounded-xl bg-emerald-800 text-white">Casa Completa</button>
+                <button onclick="seleccionarOpcion('recamara_sencilla', 'Recámara Sencilla')" class="p-5 border rounded-xl bg-emerald-800 text-white">Recámara Sencilla</button>
+                <button onclick="seleccionarOpcion('habitacion_doble', 'Habitación Doble')" class="p-5 border rounded-xl bg-emerald-800 text-white">Habitación Doble</button>
+                <button onclick="seleccionarOpcion('estancia_sin_cama', 'Estancia sin Cama')" class="p-5 border rounded-xl bg-emerald-800 text-white">Estancia sin Cama</button>
+            </div>
+        </section>
+        <section id="seccion-calendario" class="hidden bg-stone-50 p-8 rounded-3xl border mt-6">
+            <button onclick="regresarAHabitaciones()" class="mb-4 font-bold">← Regresar</button>
+            <h2 class="text-xl font-bold mb-4">Detalles y Fechas</h2>
+            <div id="div-personas-extra" class="hidden mb-4">
+                <label>Personas extra ($120 c/u):</label>
+                <input type="number" id="personas-extra" value="0" min="0" onchange="calcularTotal()" class="w-full border p-3">
+            </div>
+            <input type="text" id="calendario-input" placeholder="Selecciona fechas..." class="w-full border p-4 mb-4">
+            <div class="text-2xl font-bold">Total: $<span id="display-total">0</span> MXN</div>
+            <div class="mt-6 space-y-4">
+                <input type="text" id="input-cliente" placeholder="Nombre completo" class="w-full border p-3">
+                <input type="tel" id="input-telefono" placeholder="WhatsApp" class="w-full border p-3">
+                <button onclick="enviarApartado()" class="w-full bg-emerald-700 text-white py-4 rounded-full">Confirmar y Pagar</button>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="app.js"></script>
+</body>
+</html>
